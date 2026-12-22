@@ -26,6 +26,9 @@
   --font-display: var(--font-syne), sans-serif;
 }
 
+/* Pinned horizontal project showcase only on screens that are wide AND tall enough (not phones in landscape) */
+@custom-variant tall (@media (min-width: 768px) and (min-height: 600px));
+
 /* Reset & Base Styles */
 *,
 *::before,

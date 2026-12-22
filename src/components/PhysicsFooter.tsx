@@ -644,15 +644,15 @@ export default function PhysicsFooter() {
     >
 
       {/* Static Footer Text Content (lower z-index so balls fall in front of it) */}
-      <div className="w-full max-w-7xl mx-auto px-6 md:px-2 flex flex-col md:flex-row justify-between items-start z-0 pointer-events-none relative pb-30">
+      <div className="w-full max-w-7xl min-[1900px]:max-w-[1600px] mx-auto px-6 md:px-2 flex flex-col md:flex-row justify-between items-start z-0 pointer-events-none relative pb-30">
 
       {/* Container holding physics canvas layer */}
       <div ref={containerRef} className="absolute inset-0 z-10 pointer-events-auto pb-10">
-        <canvas ref={canvasRef} className="absolute inset-0 w-full max-w-7xl mx-auto bottom-5 h-full" />
+        <canvas ref={canvasRef} className="absolute inset-0 w-full max-w-7xl min-[1900px]:max-w-[1600px] mx-auto bottom-5 h-full" />
       </div>
         {/* Left footer description */}
         <div className="flex flex-col gap-4 text-left max-w-md">
-          <h2 className="font-display text-4xl sm:text-5xl font-extrabold text-white leading-none uppercase tracking-tight">
+          <h2 className="font-display text-[clamp(1.6rem,8.4vw,3rem)] font-extrabold text-white leading-none uppercase tracking-tight break-words">
             LET&apos;S SHIFT
             <br />
             PERSPECTIVES
@@ -683,7 +683,7 @@ export default function PhysicsFooter() {
       </div>
 
       {/* Bottom Legal bar */}
-      <div className="w-full max-w-7xl mx-auto px-6 md:px-12 border-t border-line/45 pt-6 flex flex-col sm:flex-row justify-between items-center z-20 pointer-events-none font-mono text-[10px] text-secondary/65 gap-4">
+      <div className="w-full max-w-7xl min-[1900px]:max-w-[1600px] mx-auto pl-6 pr-16 md:pl-12 md:pr-20 border-t border-line/45 pt-6 flex flex-col sm:flex-row justify-between items-center z-20 pointer-events-none font-mono text-[10px] text-secondary/65 gap-4">
         <p>© 2026 AYUSH KUMAWAT. ALL RIGHTS RESERVED.</p>
         <p>BUILT WITH NEXT.JS & MATTER.JS PHYSICS</p>
       </div>

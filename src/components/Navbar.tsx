@@ -2,7 +2,8 @@
 
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { Menu, X } from "lucide-react";
+import { Menu, X, FileText } from "lucide-react";
+import { RESUME_URL } from "@/lib/links";
 
 const navLinks = [
   { name: "About", href: "#about" },
@@ -35,7 +36,7 @@ export default function Navbar() {
           : "py-4 lg:py-7 bg-transparent border-b border-transparent"
           }`}
       >
-        <div className="w-full max-w-7xl mx-auto px-6 md:px-12 flex justify-between items-center py-4" style={{paddingBlock: "10px"}}>
+        <div className="w-full max-w-7xl min-[1900px]:max-w-[1600px] mx-auto px-6 md:px-12 flex justify-between items-center py-4" style={{paddingBlock: "10px"}}>
 
           {/* Logo */}
           <a
@@ -72,6 +73,18 @@ export default function Navbar() {
 
           {/* Right side: CTA + mobile toggle */}
           <div className="flex items-center gap-3">
+            {/* Resume (desktop only) */}
+            <a
+              href={RESUME_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="hidden xl:flex items-center gap-2 rounded-full border border-white/20 hover:border-accent/60 hover:bg-white/5 text-white font-mono text-xs uppercase tracking-widest font-semibold transition-all duration-200"
+              style={{padding:"5px 10px"}}
+            >
+              <FileText size={12} />
+              Resume
+            </a>
+
             {/* Hire me CTA (desktop only) */}
             <a
               href="#contact"
@@ -146,12 +159,22 @@ export default function Navbar() {
                     </motion.a>
                   ))}
 
-                  {/* Mobile hire me */}
-                  <div className="mt-2 pt-3 border-t border-white/[0.06]">
+                  {/* Mobile resume + hire me */}
+                  <div className="mt-2 pt-3 border-t border-white/[0.06] flex flex-col gap-2">
+                    <a
+                      href={RESUME_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={() => setMobileOpen(false)}
+                      className="flex items-center justify-center gap-2 w-full py-3 rounded-xl border border-white/15 text-white font-mono text-[11px] uppercase tracking-widest font-semibold hover:bg-white/5 transition-all duration-200"
+                    >
+                      <FileText size={12} />
+                      Resume
+                    </a>
                     <a
                       href="#contact"
                       onClick={() => setMobileOpen(false)}
-                      className="flex items-center justify-center gap-2 w-full py-3 rounded-xl border border-accent/30 bg-accent/5 text-accent font-mono text-[10px] uppercase tracking-widest font-semibold hover:bg-accent/15 transition-all duration-200"
+                      className="flex items-center justify-center gap-2 w-full py-3 rounded-xl border border-accent/30 bg-accent/5 text-accent font-mono text-[11px] uppercase tracking-widest font-semibold hover:bg-accent/15 transition-all duration-200"
                     >
                       <span className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse" />
                       Hire Me

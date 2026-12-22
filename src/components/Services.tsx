@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, type MouseEvent, type ComponentType } from "react";
-import { Code, Database, Cpu, Smartphone, Settings, Globe } from "lucide-react";
+import { Code, Database, Cpu, Smartphone, Settings, Globe, Cloud, Server, Rocket } from "lucide-react";
 
 interface ServiceItem {
   id: string;
@@ -60,6 +60,30 @@ const services: ServiceItem[] = [
     title: "Optimization & Consulting",
     description: "Conducting UI/UX workflow testing, database caching, and custom legacy template conversions.",
     subservices: ["WordPress Development", "Performance Optimization", "UI UX", "Consulting"]
+  },
+  {
+    id: "devops",
+    num: "07 //",
+    icon: Cloud,
+    title: "Cloud & DevOps",
+    description: "Taking apps live on AWS with Docker containers, automated test-and-deploy pipelines, one-click rollbacks and hardened servers.",
+    subservices: ["AWS Deployment", "Docker", "CI/CD Pipelines", "Server Hardening", "Monitoring & Backups"]
+  },
+  {
+    id: "database",
+    num: "08 //",
+    icon: Server,
+    title: "Database & Data Migration",
+    description: "Managing PostgreSQL and MongoDB, and moving live data between platforms safely, with row-by-row verification and tested restores.",
+    subservices: ["Supabase to AWS Migration", "Database Management", "Backup & Restore", "Schema & RLS"]
+  },
+  {
+    id: "publishing",
+    num: "09 //",
+    icon: Rocket,
+    title: "App Publishing & Testing",
+    description: "Preparing, testing and releasing Android and iOS builds to Google Play and the App Store, with OTA updates and automated test suites.",
+    subservices: ["Google Play Release", "App Store Release", "Expo EAS Builds", "Automated Testing"]
   }
 ];
 
@@ -116,7 +140,7 @@ function Card({ service }: { service: ServiceItem }) {
         {service.subservices.map((sub) => (
           <span
             key={sub}
-            className="font-mono text-[10px] text-secondary/80 bg-background px-2.5 py-1 border border-line rounded-md"
+            className="font-mono text-[11px] text-secondary/80 bg-background px-2.5 py-1 border border-line rounded-md"
           >
             {sub}
           </span>
@@ -132,7 +156,7 @@ export default function Services() {
       id="services"
       className="relative w-full bg-background py-24 border-b border-line overflow-hidden"
     >
-      <div className="w-full max-w-7xl mx-auto px-6 md:px-12 flex flex-col gap-12">
+      <div className="w-full max-w-7xl min-[1900px]:max-w-[1600px] mx-auto px-6 md:px-12 flex flex-col gap-12">
 
         {/* Title */}
         <div className="flex flex-col items-center text-center gap-3">

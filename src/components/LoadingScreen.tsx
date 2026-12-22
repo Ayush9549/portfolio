@@ -20,7 +20,8 @@ const roles = [
   "Frontend Developer",
   "Backend Developer",
   "Full Stack Developer",
-  "App Developer"
+  "App Developer",
+  "DevOps & AWS Engineer"
 ];
 
 export default function LoadingScreen({ onComplete }: LoadingScreenProps) {

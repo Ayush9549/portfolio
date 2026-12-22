@@ -21,13 +21,13 @@ const outfit = Outfit({
 });
 
 export const metadata: Metadata = {
-  title: "Ayush Kumawat | Premium Portfolio",
-  description: "Explore the premium portfolio of Ayush Kumawat, a world-class Full Stack Developer specializing in Next.js, React Native, Expo, Node.js, and Matter.js interactive physics experiences.",
-  keywords: "Ayush Kumawat, Full Stack Developer, Next.js Developer, React Native, Mobile Apps, Expo, Supabase, TypeScript, Matter.js Portfolio",
+  title: "Ayush Kumawat | Full Stack Developer & DevOps (AWS)",
+  description: "Ayush Kumawat is a Full Stack Developer who builds web and mobile apps with Next.js, React Native and Node.js, deploys them on AWS with CI/CD, manages PostgreSQL and MongoDB databases, migrates Supabase to AWS, and publishes apps to Google Play and the App Store.",
+  keywords: "Ayush Kumawat, Full Stack Developer, DevOps Engineer, AWS, Docker, GitHub Actions CI/CD, Supabase to AWS migration, Next.js Developer, React Native, Expo, Node.js, PostgreSQL, MongoDB, App Publishing",
   authors: [{ name: "Ayush Kumawat" }],
   openGraph: {
-    title: "Ayush Kumawat | Premium Portfolio",
-    description: "Explore the premium portfolio of Ayush Kumawat, a world-class Full Stack Developer.",
+    title: "Ayush Kumawat | Full Stack Developer & DevOps (AWS)",
+    description: "Full Stack Developer: web and mobile apps, AWS deployment, CI/CD, database migration and app store releases.",
     type: "website",
     locale: "en_US",
   },

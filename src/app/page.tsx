@@ -13,6 +13,7 @@ import FeaturedProjects from "@/components/FeaturedProjects";
 import Experience from "@/components/Experience";
 import Contact from "@/components/Contact";
 import PhysicsFooter from "@/components/PhysicsFooter";
+import SocialDock from "@/components/SocialDock";
 
 export default function Home() {
   const [loading, setLoading] = useState(true);
@@ -66,6 +67,7 @@ export default function Home() {
           </main>
 
           <PhysicsFooter />
+          <SocialDock />
         </motion.div>
       )}
     </>

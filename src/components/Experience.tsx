@@ -15,52 +15,50 @@ interface ExperienceItem {
 
 const experiences: ExperienceItem[] = [
   {
-    year: "2024 - Present",
-    role: "Lead Full-Stack Developer",
+    year: "Dec 2025 - Present",
+    role: "Full Stack Developer & DevOps",
     company: "We Are Engineer (WAE)",
-    desc: "Directing the design and rollout of custom enterprise SaaS platforms and LMS dashboards.",
+    desc: "Owning the full delivery cycle of 10+ web and mobile products: coding, testing, deployment, databases and app releases.",
     points: [
-      "Engineered automated workflows with n8n, saving teams 20+ hours of manual data sync weekly.",
-      "Integrated double-webhook verification workflows for Razorpay and PayPal paths.",
-      "Configured Docker files and Supabase postgres setups to assure simple local replication."
+      "Built a Supabase to AWS migration kit (74 tables, 76 users, 143 files) and verified every table by row count and content hash.",
+      "Set up daily encrypted S3 backups with tested restores, and hardened the EC2 server (SSH key-only, fail2ban, closed DB ports).",
+      "Built a GitHub Actions pipeline for Growati: tests, Docker build to ECR, ECS deploy with OIDC and one-click rollback.",
+      "Ship 8+ Android and iOS apps with Expo EAS and Capacitor, and automate workflows with n8n."
     ],
-    tags: ["n8n", "Docker", "Supabase", "Razorpay", "Next.js", "PostgreSQL"]
+    tags: ["AWS", "Docker", "GitHub Actions", "Supabase", "PostgreSQL", "Expo EAS", "n8n"]
   },
   {
-    year: "2023 - 2024",
-    role: "Hybrid Mobile & App Engineer",
-    company: "SaaS Agencies",
-    desc: "Built high-performance cross-platform applications and modular Web interfaces.",
+    year: "Oct 2024 - Oct 2025",
+    role: "WordPress Developer",
+    company: "We Are Engineer (WAE)",
+    desc: "Built client websites and learned the MERN stack alongside, which led to the full-stack role.",
     points: [
-      "Launched React Native mobile platforms using Expo APIs for GPS synchronization.",
-      "Optimized load speeds by 45% using Server Component caches in Next.js layouts.",
-      "Wired dynamic Socket.io message streams and custom JWT session validations."
+      "Built and deployed WordPress sites with customised themes and plugins.",
+      "Moved into MERN development and shipped FestBuzz, ShareItClub and other products."
     ],
-    tags: ["React Native", "Expo", "Next.js", "Socket.io", "JWT", "TypeScript"]
+    tags: ["WordPress", "PHP", "MongoDB", "Express", "React", "Node.js"]
   },
   {
-    year: "2022 - 2023",
-    role: "WordPress & PHP Developer",
-    company: "Digital Commerce Studios",
-    desc: "Coded highly customized web systems and performance integrations.",
+    year: "Jul 2023 - Nov 2023",
+    role: "PHP Developer",
+    company: "Doctecq Technologies",
+    desc: "Built a dental clinic management system.",
     points: [
-      "Programmed custom theme callbacks and backend MySQL triggers in WordPress layouts.",
-      "Wired custom PayPal cart checkouts and external shipping rate integrations.",
-      "Boosted core accessibility scores above 95 in Lighthouse inspections."
+      "Appointment booking, patient records and lab orders with role-based access.",
+      "Added a ChatGPT feature, a light/dark theme toggle and QR code booking."
     ],
-    tags: ["WordPress", "PHP", "MySQL", "PayPal", "Lighthouse", "JavaScript"]
+    tags: ["PHP", "MySQL", "JavaScript", "ChatGPT API"]
   },
   {
-    year: "2020 - 2022",
-    role: "Junior Software Engineer",
-    company: "Global Web Solutions",
-    desc: "Developed frontend blocks and structured databases.",
+    year: "Feb 2023 - May 2023",
+    role: "Front-End Developer (Internship)",
+    company: "Techsolv IT Service",
+    desc: "Built responsive pages for a clinic website.",
     points: [
-      "Designed dashboard frames and forms using React and Bootstrap templates.",
-      "Connected REST API endpoints to MongoDB clusters.",
-      "Integrated Google Maps location pins and custom distance matrix models."
+      "Responsive pages with HTML, CSS, Bootstrap and JavaScript.",
+      "Helped connect the admin panel to the patient-facing screens."
     ],
-    tags: ["React", "Bootstrap", "REST API", "MongoDB", "Google Maps"]
+    tags: ["HTML", "CSS", "Bootstrap", "JavaScript"]
   }
 ];
 
@@ -74,7 +72,7 @@ export default function Experience() {
       <div className="absolute top-1/2 left-1/4 -translate-y-1/2 w-[500px] h-[500px] bg-primary/5 rounded-full blur-[140px] pointer-events-none" />
       <div className="absolute bottom-0 right-1/4 w-[400px] h-[400px] bg-accent/5 rounded-full blur-[140px] pointer-events-none" />
 
-      <div className="w-full max-w-7xl mx-auto px-6 md:px-12 flex flex-col gap-16">
+      <div className="w-full max-w-7xl min-[1900px]:max-w-[1600px] mx-auto px-6 md:px-12 flex flex-col gap-16">
         {/* Title */}
         <div className="flex flex-col items-center text-center gap-3">
           <span className="font-mono text-xs uppercase tracking-widest text-accent font-semibold">
@@ -102,7 +100,7 @@ export default function Experience() {
                 }`}
               >
                 {/* Center timeline bullet with pulsing halo ring */}
-                <div className="absolute left-[20px] md:left-1/2 w-9 h-9 rounded-full border border-line bg-[#0F172A] -translate-x-1/2 z-10 flex items-center justify-center font-mono text-[10px] font-bold text-accent transition-all duration-300 group-hover:border-accent">
+                <div className="absolute left-[20px] md:left-1/2 w-9 h-9 rounded-full border border-line bg-[#0F172A] -translate-x-1/2 z-10 flex items-center justify-center font-mono text-[11px] font-bold text-accent transition-all duration-300 group-hover:border-accent">
                   <div className="absolute inset-0 rounded-full border border-accent/20 scale-110 group-hover:scale-125 opacity-0 group-hover:opacity-100 transition-all duration-300 pointer-events-none" />
                   0{idx + 1}
                 </div>
@@ -123,15 +121,17 @@ export default function Experience() {
 
                   {/* Header metadata */}
                   <div className="flex flex-wrap items-center gap-3 mb-3">
-                    <span className="font-mono text-[10px] text-accent/90 border border-accent/30 bg-accent/5 px-2.5 py-0.5 rounded-full flex items-center gap-1.5 font-bold uppercase tracking-wider">
+                    <span className="font-mono text-[11px] text-accent/90 border border-accent/30 bg-accent/5 px-2.5 py-0.5 rounded-full flex items-center gap-1.5 font-bold uppercase tracking-wider">
                       <Calendar size={10} />
                       {exp.year}
                     </span>
-                    <span className="font-mono text-[10px] text-secondary/60 uppercase tracking-widest flex items-center gap-1">
-                      <Briefcase size={10} />
-                      {exp.company}
-                    </span>
                   </div>
+
+                  {/* Company */}
+                  <p className="font-mono text-sm text-accent font-bold uppercase tracking-wider flex items-center gap-2 mb-1">
+                    <Briefcase size={14} />
+                    {exp.company}
+                  </p>
 
                   {/* Role Title */}
                   <h3 className="font-display text-xl font-bold text-white uppercase tracking-tight mb-2">
@@ -158,7 +158,7 @@ export default function Experience() {
                     {exp.tags.map((tag) => (
                       <span
                         key={tag}
-                        className="font-mono text-[9px] text-secondary/90 bg-[#1e293b]/40 hover:bg-[#1e293b]/70 border border-line rounded px-2 py-0.5 transition-colors duration-200"
+                        className="font-mono text-[11px] text-secondary/90 bg-[#1e293b]/40 hover:bg-[#1e293b]/70 border border-line rounded px-2 py-0.5 transition-colors duration-200"
                       >
                         {tag}
                       </span>
