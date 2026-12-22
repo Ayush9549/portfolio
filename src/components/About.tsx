@@ -171,7 +171,7 @@ export default function About() {
       id="about"
       className="relative w-full bg-background py-24 border-b border-line overflow-hidden mt-"
     >
-      <div className="w-full max-w-7xl mx-auto px-6 md:px-12">
+      <div className="w-full max-w-7xl min-[1900px]:max-w-[1600px] mx-auto px-6 md:px-12">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-center">
 
           {/* Left Column: Text Content & Timeline */}
@@ -190,10 +190,10 @@ export default function About() {
 
             <div className="flex flex-col gap-5 text-secondary text-base md:text-lg leading-relaxed font-sans font-light">
               <p>
-                I am a passionate Full-Stack Web and Mobile Developer dedicated to creating highly interactive, robust, and clean applications. With expert skills spanning the entire MERN stack, Next.js, and native mobile development using React Native (Expo), I bring complex design grids and seamless logic into reality.
+                I am a Full Stack Developer at <span className="text-white font-medium">We Are Engineer (WAE)</span> who takes a product from the first line of code to live users. I build web and mobile apps with Next.js, Node.js and React Native (Expo), then deploy, test and publish them myself.
               </p>
               <p>
-                My work combines optimized database architectures, modular component design, and rich physics-based animation models to provide end users with premium digital products.
+                Beyond code, I handle the delivery side: AWS deployments with Docker and GitHub Actions CI/CD, PostgreSQL and MongoDB database management, Supabase to AWS data migration with backups, and Android and iOS releases through Expo EAS.
               </p>
             </div>
 
@@ -205,11 +205,11 @@ export default function About() {
                 style={{ padding: "20px" }}
               >
                 <div className="flex flex-col">
-                  <span className="text-[10px] text-secondary/60 uppercase tracking-widest mb-1 group-hover:text-accent/80 transition-colors duration-300">
+                  <span className="text-[11px] text-secondary/60 uppercase tracking-widest mb-1 group-hover:text-accent/80 transition-colors duration-300">
                     Role
                   </span>
                   <span className="text-sm text-accent font-bold tracking-tight">
-                    Software Developer
+                    Full Stack Dev & DevOps
                   </span>
                 </div>
                 <div className="p-2 rounded-xl bg-white/5 border border-white/5 text-secondary/60 group-hover:text-accent group-hover:bg-accent/10 group-hover:border-accent/20 transition-all duration-300 scale-95 group-hover:scale-100">
@@ -223,7 +223,7 @@ export default function About() {
                 style={{ padding: "20px" }}
               >
                 <div className="flex flex-col">
-                  <span className="text-[10px] text-secondary/60 uppercase tracking-widest mb-1 group-hover:text-accent/80 transition-colors duration-300">
+                  <span className="text-[11px] text-secondary/60 uppercase tracking-widest mb-1 group-hover:text-accent/80 transition-colors duration-300">
                     Location
                   </span>
                   <span className="text-sm text-white font-bold tracking-tight">
@@ -241,11 +241,11 @@ export default function About() {
                 style={{ padding: "20px" }}
               >
                 <div className="flex flex-col">
-                  <span className="text-[10px] text-secondary/60 uppercase tracking-widest mb-1 group-hover:text-accent/80 transition-colors duration-300">
+                  <span className="text-[11px] text-secondary/60 uppercase tracking-widest mb-1 group-hover:text-accent/80 transition-colors duration-300">
                     Interests
                   </span>
                   <span className="text-sm text-white font-bold tracking-tight">
-                    Animations, UI & AI
+                    Cloud, Automation & AI
                   </span>
                 </div>
                 <div className="p-2 rounded-xl bg-white/5 border border-white/5 text-secondary/60 group-hover:text-accent group-hover:bg-accent/10 group-hover:border-accent/20 transition-all duration-300 scale-95 group-hover:scale-100">
@@ -259,7 +259,7 @@ export default function About() {
                 style={{ padding: "20px" }}
               >
                 <div className="flex flex-col">
-                  <span className="text-[10px] text-secondary/60 uppercase tracking-widest mb-1 group-hover:text-accent/80 transition-colors duration-300">
+                  <span className="text-[11px] text-secondary/60 uppercase tracking-widest mb-1 group-hover:text-accent/80 transition-colors duration-300">
                     Availability
                   </span>
                   <span className="text-sm text-accent font-bold tracking-tight">
@@ -274,7 +274,7 @@ export default function About() {
 
             {/* Simple Timeline / Career Journey summary */}
             <div className="flex flex-col gap-5 mt-6">
-              <span className="font-mono text-[10px] text-secondary/60 uppercase tracking-widest font-bold">Career Journey</span>
+              <span className="font-mono text-[11px] text-secondary/60 uppercase tracking-widest font-bold">Career Journey</span>
               <div className="relative flex flex-col gap-8">
                 {/* Timeline vertical gradient bar */}
                 <div
@@ -296,12 +296,12 @@ export default function About() {
                     <span className="w-1.5 h-1.5 rounded-full bg-accent" />
                   </div>
                   <div className="flex items-center">
-                    <span className="bg-accent/15 text-accent border border-accent/35 rounded-md px-2.5 py-0.5 text-[9px] font-mono font-bold tracking-wider">
-                      2024 - PRESENT
+                    <span className="bg-accent/15 text-accent border border-accent/35 rounded-md px-2.5 py-0.5 text-[11px] font-mono font-bold tracking-wider">
+                      DEC 2025 - PRESENT
                     </span>
                   </div>
                   <p className="text-sm text-secondary group-hover:text-white transition-colors duration-300 leading-relaxed font-sans font-light">
-                    Leading enterprise <span className="text-white group-hover:text-accent font-medium transition-colors duration-300">ERP systems</span> and client-facing hybrid apps.
+                    Building and shipping products end to end at We Are Engineer (WAE): code, <span className="text-white group-hover:text-accent font-medium transition-colors duration-300">AWS deployment and CI/CD</span>, database migration and app releases.
                   </p>
                 </div>
 
@@ -318,12 +318,12 @@ export default function About() {
                     <span className="w-1.5 h-1.5 rounded-full bg-secondary/50 group-hover:bg-accent/80 transition-colors duration-300" />
                   </div>
                   <div className="flex items-center">
-                    <span className="bg-white/5 text-secondary border border-white/10 rounded-md px-2.5 py-0.5 text-[9px] font-mono font-bold tracking-wider group-hover:text-white group-hover:border-white/20 transition-all duration-300">
-                      2022 - 2024
+                    <span className="bg-white/5 text-secondary border border-white/10 rounded-md px-2.5 py-0.5 text-[11px] font-mono font-bold tracking-wider group-hover:text-white group-hover:border-white/20 transition-all duration-300">
+                      2023 - 2025
                     </span>
                   </div>
                   <p className="text-sm text-secondary group-hover:text-white transition-colors duration-300 leading-relaxed font-sans font-light">
-                    Formulated full-stack <span className="text-white group-hover:text-accent font-medium transition-colors duration-300">web architectures</span> for SaaS startups.
+                    PHP and WordPress developer, then moved into <span className="text-white group-hover:text-accent font-medium transition-colors duration-300">MERN full-stack</span> work.
                   </p>
                 </div>
 
@@ -340,12 +340,12 @@ export default function About() {
                     <span className="w-1.5 h-1.5 rounded-full bg-secondary/50 group-hover:bg-accent/80 transition-colors duration-300" />
                   </div>
                   <div className="flex items-center">
-                    <span className="bg-white/5 text-secondary border border-white/10 rounded-md px-2.5 py-0.5 text-[9px] font-mono font-bold tracking-wider group-hover:text-white group-hover:border-white/20 transition-all duration-300">
-                      BEFORE 2022
+                    <span className="bg-white/5 text-secondary border border-white/10 rounded-md px-2.5 py-0.5 text-[11px] font-mono font-bold tracking-wider group-hover:text-white group-hover:border-white/20 transition-all duration-300">
+                      2022 - 2023
                     </span>
                   </div>
                   <p className="text-sm text-secondary group-hover:text-white transition-colors duration-300 leading-relaxed font-sans font-light">
-                    Structured custom <span className="text-white group-hover:text-accent font-medium transition-colors duration-300">PHP architectures</span> and WordPress core workflows.
+                    Front-end internship and freelance <span className="text-white group-hover:text-accent font-medium transition-colors duration-300">WordPress and WooCommerce</span> sites.
                   </p>
                 </div>
               </div>

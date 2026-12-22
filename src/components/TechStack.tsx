@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
+import { LayoutGrid, Share2, MousePointerClick } from "lucide-react";
 
 interface TechGroup {
   category: string;
@@ -22,18 +23,21 @@ interface GraphNode {
 }
 
 const techGroups: TechGroup[] = [
-  { category: "Languages", items: ["TypeScript", "JavaScript", "PHP", "SQL", "HTML", "CSS"] },
+  { category: "Languages", items: ["TypeScript", "JavaScript", "PHP", "SQL", "Python (basic)", "HTML", "CSS"] },
   { category: "Frontend", items: ["React", "Next.js", "Tailwind CSS", "Bootstrap", "GSAP", "Framer Motion"] },
-  { category: "Backend", items: ["Node.js", "Express.js", "Socket.io"] },
-  { category: "Mobile", items: ["React Native", "Expo"] },
-  { category: "Database", items: ["MongoDB", "MySQL", "PostgreSQL (Supabase)"] },
-  { category: "Cloud", items: ["AWS", "Firebase", "Cloudinary"] },
-  { category: "DevOps", items: ["Docker"] },
+  { category: "Backend", items: ["Node.js", "Express.js", "ElysiaJS (Bun)", "Socket.io"] },
+  { category: "Mobile", items: ["React Native", "Expo", "Capacitor"] },
+  { category: "Database", items: ["PostgreSQL (Supabase)", "MongoDB", "MySQL", "Redis", "Drizzle", "Prisma"] },
+  { category: "Cloud (AWS)", items: ["EC2", "ECS", "ECR", "App Runner", "S3", "IAM", "Firebase", "Cloudinary"] },
+  { category: "DevOps & CI/CD", items: ["Docker", "GitHub Actions", "Linux server hardening", "Caddy HTTPS", "Vercel"] },
+  { category: "Data Migration", items: ["Supabase to AWS", "pg_dump / restore", "Daily S3 backups", "RLS policies"] },
+  { category: "App Publishing", items: ["Expo EAS Build", "OTA updates", "Google Play", "App Store"] },
+  { category: "Testing", items: ["Bun test", "Jest", "API testing", "Device testing"] },
   { category: "Automation", items: ["n8n"] },
-  { category: "Payments", items: ["PayPal", "Razorpay"] },
-  { category: "Authentication", items: ["JWT", "Google OAuth"] },
+  { category: "Payments", items: ["Razorpay", "Cashfree", "Easebuzz", "PhonePe", "PayPal", "Dodo Payments"] },
+  { category: "Authentication", items: ["JWT", "Google OAuth", "Supabase Auth", "Firebase Auth"] },
   { category: "Maps", items: ["Google Maps API"] },
-  { category: "Tools", items: ["Git", "GitHub", "Figma"] }
+  { category: "Tools", items: ["Git", "GitHub", "Figma", "Claude Code"] }
 ];
 
 export default function TechStack() {
@@ -41,7 +45,7 @@ export default function TechStack() {
 
   // Graphify refs and state
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
-  const [tooltip, setTooltip] = useState({ title: "Hover a Node", desc: "Drag and explore technology links.", color: "var(--accent)" });
+  const [tooltip, setTooltip] = useState({ title: "Select a Node", desc: "Hover, tap or drag to explore technology links.", color: "var(--accent)" });
 
   useEffect(() => {
     if (activeTab !== "graph" || !canvasRef.current) return;
@@ -50,18 +54,19 @@ export default function TechStack() {
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
-    const width = canvas.parentElement?.clientWidth || 800;
-    const height = 500;
+    const parent = canvas.parentElement;
+    let width = parent?.clientWidth || 800;
+    let height = parent?.clientHeight || 500;
     canvas.width = width;
     canvas.height = height;
 
     const nodes: GraphNode[] = [
-      { id: "center", label: "Ayush", x: width / 2, y: height / 2, r: 40, color: "#ff9f1c", type: "center", desc: "Ayush Kumawat: Senior Full-Stack Developer specializing in interactive web/mobile workflows.", vx: 0, vy: 0 },
+      { id: "center", label: "Ayush", x: width / 2, y: height / 2, r: 40, color: "#ff9f1c", type: "center", desc: "Ayush Kumawat: Full Stack Developer who builds, deploys on AWS, tests and publishes web and mobile apps.", vx: 0, vy: 0 },
 
       { id: "lang", label: "Languages", x: 0, y: 0, r: 24, color: "#00f5ff", type: "cat", desc: "Core code systems: HTML, CSS, JavaScript, TypeScript, PHP, SQL.", vx: 0, vy: 0 },
       { id: "frame", label: "Frameworks", x: 0, y: 0, r: 24, color: "#00f5ff", type: "cat", desc: "Core engines: React, Next.js, React Native, Node, Express, Tailwind, WordPress.", vx: 0, vy: 0 },
       { id: "db", label: "Databases", x: 0, y: 0, r: 24, color: "#00f5ff", type: "cat", desc: "Relational & Document models: Supabase/PostgreSQL, MongoDB, MySQL.", vx: 0, vy: 0 },
-      { id: "tool", label: "Tools/Cloud", x: 0, y: 0, r: 24, color: "#00f5ff", type: "cat", desc: "Automation and deployment structures: n8n, Firebase, AWS S3, Docker, Git.", vx: 0, vy: 0 },
+      { id: "tool", label: "Tools/Cloud", x: 0, y: 0, r: 24, color: "#00f5ff", type: "cat", desc: "Deployment and cloud: AWS (EC2, ECS, ECR, S3), Docker, GitHub Actions, n8n, Git.", vx: 0, vy: 0 },
 
       { id: "ts", label: "TypeScript", x: 0, y: 0, r: 14, color: "#ffffff", type: "skill", desc: "Type-safe definitions, interface validation, cleaner compilations.", vx: 0, vy: 0 },
       { id: "php", label: "PHP", x: 0, y: 0, r: 14, color: "#ffffff", type: "skill", desc: "WordPress custom hooks, plugin structures, database connections.", vx: 0, vy: 0 },
@@ -72,9 +77,12 @@ export default function TechStack() {
       { id: "mongo", label: "MongoDB", x: 0, y: 0, r: 14, color: "#ffffff", type: "skill", desc: "JSON stores, database cluster configurations, index queries.", vx: 0, vy: 0 },
       { id: "n8n", label: "n8n", x: 0, y: 0, r: 14, color: "#ffffff", type: "skill", desc: "Webhooks, payment pipeline nodes, automation script triggers.", vx: 0, vy: 0 },
       { id: "docker", label: "Docker", x: 0, y: 0, r: 14, color: "#ffffff", type: "skill", desc: "Container configurations, server replication structures.", vx: 0, vy: 0 },
+      { id: "aws", label: "AWS", x: 0, y: 0, r: 14, color: "#ffffff", type: "skill", desc: "EC2, ECS, ECR, App Runner, S3 and IAM. Deployments, backups and server hardening.", vx: 0, vy: 0 },
+      { id: "cicd", label: "CI/CD", x: 0, y: 0, r: 14, color: "#ffffff", type: "skill", desc: "GitHub Actions: tests, Docker build, ECS deploy with OIDC and one-click rollback.", vx: 0, vy: 0 },
 
       { id: "p_erp", label: "ERP Dashboard", x: 0, y: 0, r: 18, color: "#ff9f1c", type: "project", desc: "Next.js, Postgres & Docker. Inventory tracking, employee rotas, auth logs.", vx: 0, vy: 0 },
-      { id: "p_app", label: "Worker App", x: 0, y: 0, r: 18, color: "#ff9f1c", type: "project", desc: "React Native, Expo & Firebase. GPS tracker, image uploads, offline forms.", vx: 0, vy: 0 }
+      { id: "p_app", label: "Worker App", x: 0, y: 0, r: 18, color: "#ff9f1c", type: "project", desc: "React Native, Expo & Firebase. GPS tracker, image uploads, offline forms.", vx: 0, vy: 0 },
+      { id: "p_migration", label: "Supabase to AWS", x: 0, y: 0, r: 18, color: "#ff9f1c", type: "project", desc: "Self-hosted Supabase on EC2: 74 tables, 76 users and 143 files moved and verified, with daily S3 backups.", vx: 0, vy: 0 }
     ];
 
     const links = [
@@ -91,6 +99,10 @@ export default function TechStack() {
       { source: "db", target: "mongo" },
       { source: "tool", target: "n8n" },
       { source: "tool", target: "docker" },
+      { source: "tool", target: "aws" },
+      { source: "tool", target: "cicd" },
+      { source: "aws", target: "p_migration" },
+      { source: "postgres", target: "p_migration" },
       { source: "next", target: "p_erp" },
       { source: "postgres", target: "p_erp" },
       { source: "docker", target: "p_erp" },
@@ -113,8 +125,10 @@ export default function TechStack() {
     const offset = { x: 0, y: 0 };
 
     const k = 0.05;
-    const linkLength = 90;
-    const charge = 700;
+    // Tighter graph on narrow screens so all nodes fit inside the canvas
+    let compact = width < 520;
+    let linkLength = compact ? 78 : 90;
+    let charge = compact ? 1000 : 700;
     const friction = 0.82;
 
     let animationFrameId: number;
@@ -249,8 +263,23 @@ export default function TechStack() {
 
     tick();
 
-    // Mouse handlers
-    const getMouseCoords = (e: MouseEvent) => {
+    // Keep the canvas sized to its container (rotation, window resize)
+    const resizeObserver = new ResizeObserver(() => {
+      const w = parent?.clientWidth || width;
+      const h = parent?.clientHeight || height;
+      if (w === width && h === height) return;
+      width = w;
+      height = h;
+      canvas.width = width;
+      canvas.height = height;
+      compact = width < 520;
+      linkLength = compact ? 78 : 90;
+      charge = compact ? 1000 : 700;
+    });
+    if (parent) resizeObserver.observe(parent);
+
+    // Pointer handlers (work for mouse, touch and pen)
+    const getMouseCoords = (e: PointerEvent) => {
       const rect = canvas.getBoundingClientRect();
       return {
         x: e.clientX - rect.left,
@@ -258,7 +287,7 @@ export default function TechStack() {
       };
     };
 
-    const handleMouseMove = (e: MouseEvent) => {
+    const handleMouseMove = (e: PointerEvent) => {
       const m = getMouseCoords(e);
       if (activeNode) {
         activeNode.x = m.x - offset.x;
@@ -285,22 +314,28 @@ export default function TechStack() {
           });
         } else {
           setTooltip({
-            title: "Hover a Node",
-            desc: "Drag and explore technology links.",
+            title: "Select a Node",
+            desc: "Hover, tap or drag to explore technology links.",
             color: "var(--accent)"
           });
         }
       }
     };
 
-    const handleMouseDown = (e: MouseEvent) => {
+    const handleMouseDown = (e: PointerEvent) => {
       const m = getMouseCoords(e);
+      // Touch targets are small: add a few pixels of slack for fingers
+      const slack = e.pointerType === "touch" ? 10 : 0;
       for (let i = nodes.length - 1; i >= 0; i--) {
         const n = nodes[i];
-        if (Math.hypot(n.x - m.x, n.y - m.y) < n.r) {
+        if (Math.hypot(n.x - m.x, n.y - m.y) < n.r + slack) {
           activeNode = n;
           offset.x = m.x - n.x;
           offset.y = m.y - n.y;
+          // There is no hover on touch screens, so a tap selects the node
+          hoveredNode = n;
+          setTooltip({ title: n.label, desc: n.desc, color: n.color });
+          try { canvas.setPointerCapture(e.pointerId); } catch { /* ignore */ }
           break;
         }
       }
@@ -310,15 +345,18 @@ export default function TechStack() {
       activeNode = null;
     };
 
-    canvas.addEventListener("mousemove", handleMouseMove);
-    canvas.addEventListener("mousedown", handleMouseDown);
-    window.addEventListener("mouseup", handleMouseUp);
+    canvas.addEventListener("pointermove", handleMouseMove);
+    canvas.addEventListener("pointerdown", handleMouseDown);
+    window.addEventListener("pointerup", handleMouseUp);
+    window.addEventListener("pointercancel", handleMouseUp);
 
     return () => {
       cancelAnimationFrame(animationFrameId);
-      canvas.removeEventListener("mousemove", handleMouseMove);
-      canvas.removeEventListener("mousedown", handleMouseDown);
-      window.removeEventListener("mouseup", handleMouseUp);
+      resizeObserver.disconnect();
+      canvas.removeEventListener("pointermove", handleMouseMove);
+      canvas.removeEventListener("pointerdown", handleMouseDown);
+      window.removeEventListener("pointerup", handleMouseUp);
+      window.removeEventListener("pointercancel", handleMouseUp);
     };
   }, [activeTab]);
 
@@ -327,7 +365,7 @@ export default function TechStack() {
       id="tech-stack"
       className="relative w-full bg-background py-24 border-b border-line overflow-hidden"
     >
-      <div className="w-full max-w-7xl mx-auto px-6 md:px-12 flex flex-col gap-12">
+      <div className="w-full max-w-7xl min-[1900px]:max-w-[1600px] mx-auto px-6 md:px-12 flex flex-col gap-12">
 
         {/* Section title */}
         <div className="flex flex-col items-center text-center gap-3">
@@ -339,22 +377,36 @@ export default function TechStack() {
           </h2>
 
           {/* Tab selectors (no shadow) */}
-          <div className="flex bg-surface border border-line rounded-lg p-1 mt-4">
-            <button
-              onClick={() => setActiveTab("grid")}
-              className={`px-5 py-2 font-mono text-xs uppercase tracking-widest rounded-md transition-colors duration-200 ${activeTab === "grid" ? "bg-primary text-white" : "text-secondary hover:text-white"
-                }`}
-            >
-              Categorized Grid
-            </button>
-            <button
-              onClick={() => setActiveTab("graph")}
-              className={`px-5 py-2 font-mono text-xs uppercase tracking-widest rounded-md transition-colors duration-200 ${activeTab === "graph" ? "bg-primary text-white" : "text-secondary hover:text-white"
-                }`}
-            >
-              Interactive Graph
-            </button>
+          <div className="flex flex-col min-[420px]:flex-row w-full max-w-xs min-[420px]:w-auto min-[420px]:max-w-none gap-3 mt-4">
+            {([
+              { id: "grid", label: "Categorized Grid", Icon: LayoutGrid },
+              { id: "graph", label: "Interactive Graph", Icon: Share2 },
+            ] as const).map(({ id, label, Icon }) => (
+              <button
+                key={id}
+                type="button"
+                onClick={() => setActiveTab(id)}
+                aria-pressed={activeTab === id}
+                className={`relative flex items-center justify-center gap-2 px-5 py-3 rounded-lg border-2 font-mono text-xs uppercase tracking-widest cursor-pointer transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 active:scale-95 ${activeTab === id
+                  ? "bg-primary border-primary text-white"
+                  : "bg-surface border-accent/60 text-white hover:bg-accent/15 hover:border-accent"
+                  }`}
+              >
+                <Icon size={14} />
+                {label}
+                {activeTab !== id && (
+                  <span className="absolute -top-1.5 -right-1.5 flex w-3 h-3">
+                    <span className="absolute inset-0 rounded-full bg-accent animate-ping" />
+                    <span className="relative w-3 h-3 rounded-full bg-accent" />
+                  </span>
+                )}
+              </button>
+            ))}
           </div>
+          <span className="flex items-center gap-1.5 font-mono text-[11px] text-secondary uppercase tracking-widest">
+            <MousePointerClick size={13} className="text-accent animate-bounce" />
+            Click to switch view
+          </span>
         </div>
 
         {/* Tab 1: Categorized Grid */}
@@ -385,7 +437,7 @@ export default function TechStack() {
                   {group.items.map((tech) => (
                     <span
                       key={tech}
-                      className="font-mono text-[10px] px-2.5 py-1 bg-white/5 border border-white/5 text-secondary/90 hover:bg-accent/10 hover:border-accent/30 hover:text-accent transition-all duration-200 rounded-md cursor-default hover:-translate-y-[1px]"
+                      className="font-mono text-[11px] px-2.5 py-1 bg-white/5 border border-white/5 text-secondary/90 hover:bg-accent/10 hover:border-accent/30 hover:text-accent transition-all duration-200 rounded-md cursor-default hover:-translate-y-[1px]"
                     >
                       {tech}
                     </span>
@@ -399,12 +451,12 @@ export default function TechStack() {
         {/* Tab 2: Graphify node simulation (no shadows) */}
         {activeTab === "graph" && (
           <div className="w-full border border-line rounded-2xl bg-surface/50 relative overflow-hidden flex flex-col items-center">
-            <div className="w-full h-[500px] relative">
-              <canvas ref={canvasRef} className="absolute inset-0 w-full h-full cursor-grab active:cursor-grabbing" />
+            <div className="w-full h-[440px] sm:h-[500px] relative">
+              <canvas ref={canvasRef} className="absolute inset-0 w-full h-full cursor-grab active:cursor-grabbing" style={{ touchAction: "pan-y" }} />
 
               {/* Tooltip Overlay */}
               <div
-                className="absolute bottom-6 left-6 p-5 border border-line bg-surface/90 backdrop-blur-md rounded-xl max-w-sm pointer-events-none font-mono text-left"
+                className="absolute bottom-3 left-3 right-3 p-3 sm:bottom-6 sm:left-6 sm:right-auto sm:p-5 border border-line bg-surface/90 backdrop-blur-md rounded-xl sm:max-w-sm pointer-events-none font-mono text-left"
               >
                 <h4 className="text-xs uppercase font-bold tracking-wider mb-2" style={{ color: tooltip.color }}>
                   {tooltip.title}

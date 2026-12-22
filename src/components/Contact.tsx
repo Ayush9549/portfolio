@@ -62,7 +62,7 @@ export default function Contact() {
       id="contact"
       className="relative w-full bg-[#050816] py-24 border-b border-line overflow-hidden"
     >
-      <div className="w-full max-w-7xl mx-auto px-6 md:px-12 z-10 relative">
+      <div className="w-full max-w-7xl min-[1900px]:max-w-[1600px] mx-auto px-6 md:px-12 z-10 relative">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-16 items-start">
 
           {/* Left Column: CTA Title & Info */}
@@ -75,7 +75,7 @@ export default function Contact() {
                 <span className="w-1.5 h-1.5 rounded-full bg-accent animate-ping" />
                 Get In Touch
               </span>
-              <h2 className="font-display text-[44px] sm:text-[50px] lg:text-[60px] font-extrabold text-white leading-none uppercase tracking-tighter">
+              <h2 className="font-display text-[clamp(1.5rem,8vw,2.75rem)] sm:text-[50px] lg:text-[60px] font-extrabold text-white leading-none uppercase tracking-tighter">
                 LET&apos;S BUILD
                 <br />
                 SOMETHING
@@ -104,7 +104,7 @@ export default function Contact() {
                   <Mail size={16} />
                   <span className="w-1.5 h-1.5 rounded-full bg-[#10B981] animate-pulse" />
                 </div>
-                <span className="font-mono text-[9px] text-secondary/60 uppercase tracking-widest font-bold">
+                <span className="font-mono text-[11px] text-secondary/60 uppercase tracking-widest font-bold">
                   Direct Email
                 </span>
                 <span className="font-sans text-xs text-white group-hover/item:text-accent transition-colors duration-200 truncate">
@@ -123,7 +123,7 @@ export default function Contact() {
                     Guaranteed
                   </span>
                 </div>
-                <span className="font-mono text-[9px] text-secondary/60 uppercase tracking-widest font-bold">
+                <span className="font-mono text-[11px] text-secondary/60 uppercase tracking-widest font-bold">
                   Response Time
                 </span>
                 <span className="font-sans text-xs text-white">
@@ -139,7 +139,7 @@ export default function Contact() {
                 <div className="text-accent">
                   <MapPin size={16} />
                 </div>
-                <span className="font-mono text-[9px] text-secondary/60 uppercase tracking-widest font-bold">
+                <span className="font-mono text-[11px] text-secondary/60 uppercase tracking-widest font-bold">
                   Location Hub
                 </span>
                 <span className="font-sans text-xs text-white">
@@ -159,7 +159,7 @@ export default function Contact() {
                   <Calendar size={16} />
                   <ExternalLink size={10} className="text-secondary/40 group-hover/item:text-accent transition-colors duration-200" />
                 </div>
-                <span className="font-mono text-[9px] text-secondary/60 uppercase tracking-widest font-bold">
+                <span className="font-mono text-[11px] text-secondary/60 uppercase tracking-widest font-bold">
                   Sync Session
                 </span>
                 <span className="font-sans text-xs text-white group-hover/item:text-accent transition-colors duration-200">
@@ -170,11 +170,11 @@ export default function Contact() {
 
             {/* Social handles row */}
             <div className="flex items-center gap-3 pt-4 relative z-10">
-              <span className="font-mono text-[10px] text-secondary/40 uppercase tracking-wider mr-2">
+              <span className="font-mono text-[11px] text-secondary/40 uppercase tracking-wider mr-2">
                 Profiles:
               </span>
               <a
-                href="https://github.com"
+                href="https://github.com/Ayush9549"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-8 h-8 rounded-lg border border-line/60 bg-[#0F172A]/50 flex items-center justify-center text-secondary hover:text-white hover:border-white/40 transition-all duration-200"

@@ -132,7 +132,7 @@ export default function Hero() {
   return (
     <section
       id="hero"
-      className="relative w-full h-screen bg-black overflow-hidden"
+      className="relative w-full h-svh bg-black overflow-hidden"
     >
       {/* Fullscreen Video */}
       <video
